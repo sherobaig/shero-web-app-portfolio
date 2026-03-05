@@ -4,7 +4,6 @@ import { profile } from './data/profile'
 
 const {
   personal_info,
-  career_interests,
   technical_skills,
   professional_experience,
   major_projects,
