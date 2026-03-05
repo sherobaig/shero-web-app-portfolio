@@ -98,16 +98,7 @@ To update content (skills, projects, links, etc.), you usually only need to edit
 
 ---
 
-## Deployment
+## Public Domain
 
-Any static hosting that supports a Vite build will work, such as:
-
-- Vercel  
-- Netlify  
-- GitHub Pages (with appropriate `vite.config` base path)
-
-Deployment is typically:
-
-1. Build the app: `npm run build`  
-2. Upload or point your hosting provider to the `dist` folder.
+https://shero-web-app-portfolio-l7ea-qbjdgj826-sherobaigs-projects.vercel.app/
 
