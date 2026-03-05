@@ -1,73 +1,113 @@
-# React + TypeScript + Vite
+## Shero Baig – Portfolio Web App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is a space-themed, interactive portfolio site for **Shero Baig**, a Computer Science student at the **University of Kansas** (graduating May 2026).  
+It highlights software engineering, AI/ML, data science, cybersecurity, and key EECS projects such as **Yapper**, **Minesweeper**, the **Library Management System**, and data science notebooks.
 
-Currently, two official plugins are available:
+Built with **React + TypeScript + Vite**, the app is fully responsive, uses a glassmorphism / space aesthetic, and is driven by structured profile data in code.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend**: React 19, TypeScript, Vite  
+- **Styling**: Custom CSS (glassmorphism + space gradients, responsive layout)  
+- **Data**: Profile and project metadata in `src/data/profile.ts`
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Features
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **Hero / About**
+  - Photo, location, graduation date, GPA, and focus areas (ML, SWE, Data, etc.).
+  - Quick actions: Contact, GitHub, and Resume.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- **Skills**
+  - Grouped by Languages, Web & Frameworks, Data & Visualization, AI & ML, Tools & Platforms, and Core CS & Systems.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- **Experience**
+  - Student IT Technician (KU IT Department).
+  - Summer Intern (Speridian Technologies).
+
+- **Projects**
+  - **Yapper** – multi-room real-time chat app (React, TypeScript, FastAPI, WebSockets) with a GitHub link.
+  - **Minesweeper System Development** – EECS 581 team project with GitHub link.
+  - **Library Management Database System** – EECS 447 team project with GitHub link.
+  - **EECS 168 / 268 Projects** – foundational and data-structures projects (Python, GitHub links).
+  - **Data Wrangling & Visualization** – multiple **Google Colab notebooks** linked from the card.
+  - **Cybersecurity Labs** – Kali Linux and security testing work.
+
+- **Academics & Goals**
+  - Academic focus chips and selected coursework list (including Data Science).
+  - Career goals and graduate school interests (Georgia Tech OMSCS, UT Austin, UPenn).
+
+- **Contact**
+  - Email, location, GitHub, LinkedIn, and a **message form** that opens a pre-filled email via `mailto:`.
+
+---
+
+## Running the Project Locally
+
+### Prerequisites
+
+- **Node.js** ≥ 18  
+- **npm** (comes with Node)
+
+### Install dependencies
+
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Start the development server
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev
 ```
+
+Then open the URL printed in the terminal (typically `http://localhost:5173/`).
+
+The app will hot-reload as you edit files in `src/`.
+
+---
+
+## Build for Production
+
+To create an optimized production build:
+
+```bash
+npm run build
+```
+
+The static assets will be output to the `dist` directory.  
+You can preview the production build locally with:
+
+```bash
+npm run preview
+```
+
+---
+
+## Project Structure (High Level)
+
+- `src/App.tsx` – main layout and sections (hero, skills, experience, projects, academics, contact).  
+- `src/data/profile.ts` – strongly typed profile data (personal info, skills, projects, coursework, goals).  
+- `src/App.css` – component-level styling and theme (space / neon glass).  
+- `src/index.css` – global styles, dark theme, and smooth scrolling.
+
+To update content (skills, projects, links, etc.), you usually only need to edit `src/data/profile.ts`.
+
+---
+
+## Deployment
+
+Any static hosting that supports a Vite build will work, such as:
+
+- Vercel  
+- Netlify  
+- GitHub Pages (with appropriate `vite.config` base path)
+
+Deployment is typically:
+
+1. Build the app: `npm run build`  
+2. Upload or point your hosting provider to the `dist` folder.
+
